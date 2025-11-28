@@ -1,6 +1,17 @@
 import dotenv from 'dotenv'
+import path from 'path'
 
-dotenv.config()
+// Carrega .env.production em produção; caso contrário, .env
+const env = process.env.NODE_ENV || 'development'
+const envFile = env === 'production'
+  ? path.resolve(process.cwd(), '.env.production')
+  : path.resolve(process.cwd(), '.env')
+
+// Tenta carregar o arquivo específico; se falhar, carrega padrão
+const result = dotenv.config({ path: envFile })
+if (result.error) {
+  dotenv.config()
+}
 
 // Configurações de ambiente do servidor
 export const config = {
